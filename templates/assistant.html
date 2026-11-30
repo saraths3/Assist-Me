@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Assistant // Assist-Me{% endblock %}
+{% block nav_assistant_active %}active{% endblock %}
+{% block nav_assistant_mobile_active %}active{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/assistant.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="assistant-layout">
+    <!-- Header -->
+    <header class="assistant-header-card">
+        <div class="assistant-meta">
+            <span class="material-icons-outlined" style="color: var(--md-sys-color-primary);">smart_toy</span>
+            <span style="font-weight: 600; font-size: 0.95rem;">Assist-LLM-v4.2</span>
+            <span class="m3-chip m3-chip-success" style="font-size: 0.72rem; padding: 2px 8px;">Active</span>
+        </div>
+        <div>
+            <button class="m3-icon-button" title="Clear Chat">
+                <span class="material-icons-outlined" style="font-size: 20px;">delete_sweep</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Chat Messages Stream -->
+    <div class="chat-stream">
+        <!-- User Turn -->
+        <div class="chat-bubble-row chat-user-row">
+            <span class="chat-sender-label">You</span>
+            <div class="chat-bubble">
+                How should I configure Nginx to proxy WebSocket connections for Django Channels ASGI workers?
+            </div>
+        </div>
+
+        <!-- Assistant Turn -->
+        <div class="chat-bubble-row chat-assistant-row">
+            <span class="chat-sender-label">Assistant</span>
+            <div class="chat-bubble">
+                <p>To proxy WebSocket requests cleanly to your Django Channels ASGI server, update your Nginx location block with standard WebSocket upgrade headers:</p>
+
+                <div class="m3-code-card">
+                    <div class="m3-code-header">
+                        <span>nginx.conf</span>
+                        <span style="font-size: 0.7rem;">UPSTREAM :8001</span>
+                    </div>
+                    <pre class="m3-code-body"><code>location /ws/ {
+    proxy_pass http://127.0.0.1:8001;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_read_timeout 86400s;
+}</code></pre>
+                </div>
+
+                <p style="margin-top: 0.5rem;">After editing, verify configuration using <code>nginx -t</code> and reload via <code>systemctl reload nginx</code>.</p>
+            </div>
+        </div>
+
+        <!-- User Turn 2 -->
+        <div class="chat-bubble-row chat-user-row">
+            <span class="chat-sender-label">You</span>
+            <div class="chat-bubble">
+                Check health status for database and background task workers.
+            </div>
+        </div>
+
+        <!-- Assistant Turn 2 -->
+        <div class="chat-bubble-row chat-assistant-row">
+            <span class="chat-sender-label">Assistant</span>
+            <div class="chat-bubble">
+                <p>Diagnostics executed across all cluster services. All core workers are responding normally:</p>
+                <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                    <div>&bull; <strong>Database (SQLite):</strong> Healthy (1.4ms query latency)</div>
+                    <div>&bull; <strong>Celery Workers:</strong> 8 processes running nominal</div>
+                    <div>&bull; <strong>Redis Cache:</strong> Online (18 active clients)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Docked Input -->
+    <form action="" method="post" class="m3-chat-dock" onsubmit="event.preventDefault();">
+        {% csrf_token %}
+        <span class="material-icons-outlined" style="color: var(--md-sys-color-on-surface-variant);">chat</span>
+        <input type="text" class="m3-chat-input" placeholder="Type a message or question..." value="Analyze query performance metrics" required>
+        <button type="submit" class="m3-btn-send">
+            <span class="material-icons-outlined" style="font-size: 20px;">arrow_upward</span>
+        </button>
+    </form>
+</div>
+{% endblock %}

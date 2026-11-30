@@ -1,51 +1,131 @@
 {% load static %}
+{% load socialaccount %}
+{% url 'home' as home_url %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration: Assist-Me</title>
-    <link rel="stylesheet" href="{% static 'css/account/register.css' %}">
+    <title>Create Account // Assist-Me</title>
+
+    <!-- Google Fonts & Android Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/account/auth.css' %}">
 </head>
 <body>
-    <main class="auth-container">
-        <header class="auth-header">
-            <h1>ASSIST-ME</h1>
-            <p>// CREATE NEW ACCOUNT</p>
+    <main class="m3-auth-card">
+        <!-- Header -->
+        <header class="m3-auth-header">
+            <div class="m3-auth-logo-badge">
+                <span class="material-icons-outlined">person_add</span>
+            </div>
+            <h1 class="m3-auth-title">Create account</h1>
+            <p class="m3-auth-subtitle">Get started with your Assist-Me workspace</p>
         </header>
 
-        <!-- Main Registration Form -->
-        <form action="" method="post" class="register-form">
+        <!-- Form -->
+        <form action="" method="post" class="m3-auth-form">
             {% csrf_token %}
-            
-            {% for f in form %}
-                <div class="form-group">
-                    {{ f.label_tag }}
-                    {{ f }}
-                    {% if f.errors %}
-                        <span class="error-text">{{ f.errors|striptags }}</span>
-                    {% endif %}
-                </div>
-            {% endfor %}
 
-            <button type="submit" class="btn-primary">Register User</button>
+            {% if form %}
+                {% for field in form %}
+                    <div class="m3-field-group">
+                        <label class="m3-field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="m3-field-error">
+                                <span class="material-icons-outlined" style="font-size: 16px;">error</span>
+                                {{ field.errors|striptags }}
+                            </span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="m3-field-group">
+                    <label class="m3-field-label" for="id_username">Username</label>
+                    <div class="m3-input-box">
+                        <span class="material-icons-outlined m3-input-icon">badge</span>
+                        <input type="text" id="id_username" name="username" class="m3-text-field" 
+                               value="operator_42" placeholder="Choose a username" required>
+                    </div>
+                </div>
+
+                <div class="m3-field-group">
+                    <label class="m3-field-label" for="id_email">Email address</label>
+                    <div class="m3-input-box">
+                        <span class="material-icons-outlined m3-input-icon">mail_outline</span>
+                        <input type="email" id="id_email" name="email" class="m3-text-field" 
+                               value="operator@assist.me" placeholder="name@domain.com" required>
+                    </div>
+                </div>
+
+                <div class="m3-field-group">
+                    <label class="m3-field-label" for="id_password1">Password</label>
+                    <div class="m3-input-box">
+                        <span class="material-icons-outlined m3-input-icon">lock_outline</span>
+                        <input type="password" id="id_password1" name="password1" class="m3-text-field" 
+                               value="••••••••••••" placeholder="Min. 8 characters" required>
+                    </div>
+                </div>
+
+                <div class="m3-field-group">
+                    <label class="m3-field-label" for="id_password2">Confirm password</label>
+                    <div class="m3-input-box">
+                        <span class="material-icons-outlined m3-input-icon">verified_user</span>
+                        <input type="password" id="id_password2" name="password2" class="m3-text-field" 
+                               value="••••••••••••" placeholder="Re-enter password" required>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="m3-form-options">
+                <label class="m3-checkbox-label">
+                    <input type="checkbox" name="terms" checked required>
+                    <span>I agree to the Terms & Privacy</span>
+                </label>
+            </div>
+
+            <button type="submit" class="m3-btn-filled">
+                Create Account
+            </button>
         </form>
 
-        <div class="divider">
-            <span>OR CONTINUE WITH</span>
+        <div class="m3-divider">
+            <span>OR SIGN UP WITH</span>
         </div>
 
-        <!-- OAuth Forms (Moved outside main form to fix invalid HTML nesting) -->
-        <div class="oauth-group">
-            <form action="" method="post">
+        <!-- OAuth Options -->
+        <div class="m3-oauth-grid">
+            <form action="{% provider_login_url 'google' next=home_url %}" method="post">
                 {% csrf_token %}
-                <button type="submit" class="btn-oauth btn-google">Google</button>
+                <button type="submit" class="m3-btn-oauth" title="Sign up with Google">
+                    <svg class="m3-oauth-svg" viewBox="0 0 24 24">
+                        <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+                    </svg>
+                    <span>Google</span>
+                </button>
             </form>
-            <form action="" method="post">
+
+            <form action="{% provider_login_url 'github' next=home_url %}" method="post">
                 {% csrf_token %}
-                <button type="submit" class="btn-oauth btn-github">GitHub</button>
+                <button type="submit" class="m3-btn-oauth" title="Sign up with GitHub">
+                    <svg class="m3-oauth-svg" viewBox="0 0 24 24">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>GitHub</span>
+                </button>
             </form>
         </div>
+
+        <!-- Footer -->
+        <footer class="m3-auth-footer">
+            <span>Already have an account?</span>
+            <a href="{% url 'login' %}" class="m3-link">Sign in</a>
+        </footer>
     </main>
 </body>
 </html>

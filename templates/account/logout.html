@@ -4,28 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logout: Assist-Me</title>
-    <link rel="stylesheet" href="{% static 'css/account/logout.css' %}">
+    <title>Sign Out // Assist-Me</title>
+
+    <!-- Google Fonts & Android Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/account/auth.css' %}">
 </head>
 <body>
-    <main class="auth-container">
-        <header class="auth-header">
-            <h1>ASSIST-ME</h1>
-            <p>// TERMINATE SESSION</p>
-        </header>
+    <main class="m3-auth-card m3-logout-card">
+        <div class="m3-logout-icon-wrap">
+            <span class="material-icons-outlined">logout</span>
+        </div>
 
-        <div class="logout-body">
-            <p class="logout-prompt">Are you sure you want to log out of your account?</p>
-            
-            <form action="" method="post" class="logout-form">
+        <div>
+            <h1 class="m3-auth-title" style="margin-bottom: 0.35rem;">Sign out?</h1>
+            <p class="m3-auth-subtitle">Are you sure you want to end your current operator session?</p>
+        </div>
+
+        <div class="m3-session-info-card">
+            <div><strong style="color: var(--md-sys-color-primary);">Active Account:</strong> {{ request.user.email|default:"operator@assist.me" }}</div>
+            <div><strong style="color: var(--md-sys-color-primary);">Status:</strong> Session active</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+            <form action="" method="post">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="logout_">
-                <button type="submit" class="btn-primary">Confirm Logout</button>
+                <button type="submit" class="m3-btn-filled m3-btn-error">
+                    Yes, Sign Out
+                </button>
             </form>
 
-            <div class="logout-footer">
-                <a href="{% url 'home' %}" class="btn-secondary">Cancel / Return</a>
-            </div>
+            <a href="{% url 'home' %}" class="m3-btn-tonal">
+                Cancel / Return
+            </a>
         </div>
     </main>
 </body>

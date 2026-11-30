@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Assist-Me // Google Material Design 3 (M3) Dark Theme (Gruvbox Dark Palette)
+   Strictly no-glow. Authentic Material You / M3 tonal surfaces & pill indicators.
+   ========================================================================== */
+
+:root {
+    /* --------------------------------------------------------------------------
+       Material 3 Tonal Palette mapped to Gruvbox Dark
+       -------------------------------------------------------------------------- */
+    --md-sys-color-surface:                   #1d2021; /* Gruvbox bg0-hard (ground) */
+    --md-sys-color-surface-dim:               #191b1c;
+    --md-sys-color-surface-bright:            #282828; /* Gruvbox bg0 */
+    --md-sys-color-surface-container-lowest:  #141617;
+    --md-sys-color-surface-container-low:     #222425;
+    --md-sys-color-surface-container:         #282828; /* Gruvbox bg0 (cards/rails) */
+    --md-sys-color-surface-container-high:    #32302f;
+    --md-sys-color-surface-container-highest: #3c3836; /* Gruvbox bg1 (elevations) */
+
+    --md-sys-color-on-surface:                #ebdbb2; /* Gruvbox fg1 (primary text) */
+    --md-sys-color-on-surface-variant:        #a89984; /* Gruvbox fg4 (secondary text) */
+    --md-sys-color-outline:                   #504945; /* Gruvbox bg2 */
+    --md-sys-color-outline-variant:           #3c3836; /* Gruvbox bg1 (subtle borders) */
+
+    /* Primary Accent: Gruvbox Gold/Yellow */
+    --md-sys-color-primary:                   #fabd2f;
+    --md-sys-color-on-primary:                #1d2021;
+    --md-sys-color-primary-container:         #3c3836;
+    --md-sys-color-on-primary-container:      #fbf1c7;
+
+    /* Secondary: Gruvbox Orange / Amber Ochre */
+    --md-sys-color-secondary:                 #fe8019;
+    --md-sys-color-on-secondary:              #1d2021;
+    --md-sys-color-secondary-container:       #3c3836; /* M3 active pill container */
+    --md-sys-color-on-secondary-container:    #fabd2f; /* M3 active pill icon */
+
+    /* Tertiary: Gruvbox Aqua */
+    --md-sys-color-tertiary:                  #8ec07c;
+    --md-sys-color-on-tertiary:               #1d2021;
+    --md-sys-color-tertiary-container:        #2d3834;
+    --md-sys-color-on-tertiary-container:     #8ec07c;
+
+    /* Error & Success */
+    --md-sys-color-error:                     #fb4934;
+    --md-sys-color-on-error:                  #1d2021;
+    --md-sys-color-error-container:           #3c2322;
+    --md-sys-color-on-error-container:        #fb4934;
+
+    --md-sys-color-success:                   #b8bb26;
+    --md-sys-color-on-success:                #1d2021;
+    --md-sys-color-success-container:         #283424;
+    --md-sys-color-on-success-container:      #b8bb26;
+
+    /* Material 3 Structural Dimensions */
+    --md-nav-rail-width: 80px;
+    --md-nav-bar-height: 80px;
+    --md-top-bar-height: 64px;
+
+    /* Typography */
+    --md-sys-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --md-sys-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Global Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-font-sans);
+    line-height: 1.5;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Material Icons Integration */
+.material-icons,
+.material-icons-outlined {
+    font-family: 'Material Icons Outlined', 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
+    vertical-align: middle;
+}
+
+/* Layout Container */
+.m3-app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background-color: var(--md-sys-color-surface);
+}
+
+/* ==========================================================================
+   MATERIAL 3 TOP APP BAR
+   ========================================================================== */
+.m3-top-app-bar {
+    height: var(--md-top-bar-height);
+    background-color: var(--md-sys-color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.m3-app-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    letter-spacing: 0.2px;
+}
+
+.m3-top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* M3 User Chip */
+.m3-user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 4px 12px 4px 4px;
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 20px;
+}
+
+.m3-avatar-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.m3-user-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+}
+
+/* M3 Standard Icon Button */
+.m3-icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.m3-icon-button:hover {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-primary);
+}
+
+/* ==========================================================================
+   MATERIAL 3 NAVIGATION RAIL (DESKTOP & TABLET >= 768px)
+   Authentic 80px wide vertical rail with active indicator pill & labels
+   ========================================================================== */
+.m3-nav-rail {
+    width: var(--md-nav-rail-width);
+    height: 100vh;
+    background-color: var(--md-sys-color-surface-container-low);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.m3-rail-header {
+    margin-bottom: 1.5rem;
+}
+
+.m3-rail-brand {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background-color: var(--md-sys-color-surface-container-highest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--md-sys-color-primary);
+    transition: background-color 0.15s ease;
+}
+
+.m3-rail-brand:hover {
+    background-color: var(--md-sys-color-outline);
+}
+
+.m3-brand-icon {
+    font-size: 26px;
+}
+
+.m3-rail-destinations {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 100%;
+    align-items: center;
+    flex: 1;
+}
+
+.m3-rail-destinations li,
+.m3-rail-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* M3 Navigation Item (Rail & Bottom Bar) */
+.m3-nav-destination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--md-sys-color-on-surface-variant);
+    gap: 4px;
+    width: 100%;
+    padding: 4px 0;
+    transition: color 0.15s ease;
+}
+
+/* M3 Authentic Active Indicator Pill: 56px x 32px, 16px radius */
+.m3-indicator-pill {
+    width: 56px;
+    height: 32px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.m3-nav-icon {
+    font-size: 24px;
+    color: inherit;
+}
+
+.m3-nav-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: inherit;
+    text-align: center;
+}
+
+/* Hover state on pill */
+.m3-nav-destination:hover .m3-indicator-pill {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Active State in M3 */
+.m3-nav-destination.active {
+    color: var(--md-sys-color-on-surface);
+}
+
+.m3-nav-destination.active .m3-indicator-pill {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-primary);
+}
+
+.m3-nav-destination.active .m3-nav-label {
+    font-weight: 700;
+    color: var(--md-sys-color-primary);
+}
+
+.m3-rail-footer {
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   VIEWPORT & MAIN WORKSPACE
+   ========================================================================== */
+.m3-viewport-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--md-nav-rail-width);
+    min-height: 100vh;
+    background-color: var(--md-sys-color-surface);
+}
+
+.m3-main-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* M3 Banners / Messages */
+.m3-messages-container {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.m3-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 0.88rem;
+    color: var(--md-sys-color-on-surface);
+}
+
+.m3-banner-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.m3-banner-info    { border-left: 4px solid var(--md-sys-color-primary); }
+.m3-banner-info .m3-banner-icon { color: var(--md-sys-color-primary); }
+
+.m3-banner-success { border-left: 4px solid var(--md-sys-color-success); }
+.m3-banner-success .m3-banner-icon { color: var(--md-sys-color-success); }
+
+.m3-banner-warning { border-left: 4px solid var(--md-sys-color-secondary); }
+.m3-banner-warning .m3-banner-icon { color: var(--md-sys-color-secondary); }
+
+.m3-banner-error   { border-left: 4px solid var(--md-sys-color-error); }
+.m3-banner-error .m3-banner-icon { color: var(--md-sys-color-error); }
+
+/* ==========================================================================
+   MATERIAL 3 BOTTOM NAVIGATION BAR (MOBILE < 768px)
+   ========================================================================== */
+.m3-bottom-nav-bar {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    /* Hide rail on mobile */
+    .m3-nav-rail {
+        display: none;
+    }
+
+    /* Viewport takes full width */
+    .m3-viewport-container {
+        margin-left: 0;
+        padding-bottom: var(--md-nav-bar-height);
+    }
+
+    .m3-main-content {
+        padding: 1.25rem 1rem;
+    }
+
+    /* Show M3 Bottom Navigation Bar */
+    .m3-bottom-nav-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: var(--md-nav-bar-height);
+        background-color: var(--md-sys-color-surface-container);
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        z-index: 100;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 0.5rem;
+    }
+
+    .m3-bottom-destinations {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        list-style: none;
+        align-items: center;
+        justify-content: space-around;
+        margin: 0;
+        padding: 0;
+    }
+
+    .m3-bottom-destinations li {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .m3-bottom-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: var(--md-sys-color-on-surface-variant);
+        gap: 4px;
+        width: 100%;
+        height: 100%;
+        transition: color 0.15s ease;
+    }
+
+    .m3-bottom-item .m3-indicator-pill {
+        width: 64px;
+        height: 32px;
+        border-radius: 16px;
+    }
+
+    .m3-bottom-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: inherit;
+    }
+
+    /* Active state on mobile */
+    .m3-bottom-item.active {
+        color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-bottom-item.active .m3-indicator-pill {
+        background-color: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-primary);
+    }
+
+    .m3-bottom-item.active .m3-bottom-label {
+        font-weight: 700;
+        color: var(--md-sys-color-primary);
+    }
+}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Logs // Assist-Me{% endblock %}
+{% block nav_logs_active %}active{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/logs.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="logs-workspace">
+    <header class="logs-header">
+        <div>
+            <h2>System Audit Logs</h2>
+            <p style="color: var(--md-sys-color-on-surface-variant); font-size: 0.9rem; margin-top: 0.2rem;">Live telemetry stream, service events, and security audit trail</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <button class="m3-action-chip">
+                <span class="material-icons-outlined" style="font-size: 18px;">file_download</span>
+                <span>Export JSON</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Controls Card -->
+    <div class="logs-controls-card">
+        <div class="logs-search-row">
+            <input type="text" class="logs-search-input" placeholder="Search by message, service, or trace ID...">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span class="m3-chip m3-chip-success" style="font-size: 0.72rem;">
+                    <span class="m3-status-dot"></span>
+                    Live Stream (2s)
+                </span>
+            </div>
+        </div>
+
+        <div class="logs-pills-row">
+            <button class="m3-filter-chip active">All Events (1,248)</button>
+            <button class="m3-filter-chip">Info (890)</button>
+            <button class="m3-filter-chip">Warning (24)</button>
+            <button class="m3-filter-chip">Error (6)</button>
+            <button class="m3-filter-chip">Debug (328)</button>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="logs-table-card">
+        <table class="m3-logs-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Level</th>
+                    <th>Service</th>
+                    <th>Trace ID</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="color: var(--md-sys-color-on-surface-variant); white-space: nowrap;">16:14:02.812</td>
+                    <td><span class="m3-level-chip lvl-error">ERROR</span></td>
+                    <td style="color: var(--md-sys-color-primary);">auth.service</td>
+                    <td style="color: var(--md-sys-color-tertiary);">#tr-9921</td>
+                    <td>OAuth token exchange failed: Connection reset by peer (oauth2.googleapis.com)</td>
+                </tr>
+                <tr>
+                    <td style="color: var(--md-sys-color-on-surface-variant); white-space: nowrap;">16:12:45.109</td>
+                    <td><span class="m3-level-chip lvl-warning">WARN</span></td>
+                    <td style="color: var(--md-sys-color-primary);">db.sqlite3</td>
+                    <td style="color: var(--md-sys-color-tertiary);">#tr-9884</td>
+                    <td>Slow query detected: SELECT * FROM core_tasks WHERE user_id = 4 (420ms)</td>
+                </tr>
+                <tr>
+                    <td style="color: var(--md-sys-color-on-surface-variant); white-space: nowrap;">16:10:11.554</td>
+                    <td><span class="m3-level-chip lvl-info">INFO</span></td>
+                    <td style="color: var(--md-sys-color-primary);">api.gateway</td>
+                    <td style="color: var(--md-sys-color-tertiary);">#tr-9850</td>
+                    <td>HTTP POST /api/v1/assistant/chat 200 OK (latency: 18ms)</td>
+                </tr>
+                <tr>
+                    <td style="color: var(--md-sys-color-on-surface-variant); white-space: nowrap;">16:08:33.201</td>
+                    <td><span class="m3-level-chip lvl-info">INFO</span></td>
+                    <td style="color: var(--md-sys-color-primary);">cron.worker</td>
+                    <td style="color: var(--md-sys-color-tertiary);">#tr-9812</td>
+                    <td>Scheduled task 'cleanup_stale_sessions' completed: 14 expired sessions purged</td>
+                </tr>
+                <tr>
+                    <td style="color: var(--md-sys-color-on-surface-variant); white-space: nowrap;">16:05:19.448</td>
+                    <td><span class="m3-level-chip lvl-debug">DEBUG</span></td>
+                    <td style="color: var(--md-sys-color-primary);">core.cache</td>
+                    <td style="color: var(--md-sys-color-tertiary);">#tr-9790</td>
+                    <td>Cache HIT key: user_perms_u4_assist (size: 1.2KB)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="m3-pagination">
+            <span>Showing 1-5 of 1,248 entries</span>
+            <div style="display: flex; gap: 0.35rem;">
+                <button class="m3-icon-button" style="width: 32px; height: 32px;" title="Previous Page">
+                    <span class="material-icons-outlined" style="font-size: 18px;">chevron_left</span>
+                </button>
+                <button class="m3-icon-button" style="width: 32px; height: 32px;" title="Next Page">
+                    <span class="material-icons-outlined" style="font-size: 18px;">chevron_right</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
