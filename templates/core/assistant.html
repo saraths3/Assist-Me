@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Assistant — Assist-Me{% endblock %}
+{% block page_heading %}Assistant{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Assistant</h1>
+        <p class="page-sub">Chat workspace connected to your saved AI provider keys.</p>
+    </div>
+    <form action="{% url 'assistant' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="new_chat">
+        <button type="submit" class="btn btn-primary btn-sm">
+            <span class="material-icons-outlined" style="font-size:18px;">add</span>
+            New Chat
+        </button>
+    </form>
+</div>
+
+<div class="split-pane">
+    <!-- Threads Sidebar -->
+    <aside class="card">
+        <div class="card-head">
+            <span class="card-title"><span class="material-icons-outlined">forum</span> Chats</span>
+            <span class="chip">{{ conversations|length }}</span>
+        </div>
+
+        <div class="stack">
+            {% for chat in conversations %}
+                <div class="chat-item {% if active_chat and active_chat.id == chat.id %}active{% endif %}">
+                    <a href="{% url 'assistant' %}?chat={{ chat.id }}" style="flex:1; color:inherit; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        {{ chat.title }}
+                    </a>
+                    <form action="{% url 'assistant' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_chat">
+                        <input type="hidden" name="chat_id" value="{{ chat.id }}">
+                        <button type="submit" class="icon-btn" style="width:28px;height:28px;" title="Delete chat">
+                            <span class="material-icons-outlined" style="font-size:16px;">close</span>
+                        </button>
+                    </form>
+                </div>
+            {% empty %}
+                <p class="empty-state" style="padding:1rem 0;">No chats yet.</p>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- Active Chat Card -->
+    <section class="card">
+        <div class="card-head">
+            <span class="card-title">
+                <span class="material-icons-outlined">smart_toy</span>
+                {{ active_chat.title|default:"Start a Conversation" }}
+            </span>
+            {% if provider_keys %}
+                <span class="chip chip-green">{{ provider_keys|length }} active key(s)</span>
+            {% else %}
+                <a href="{% url 'settings' %}" class="chip chip-red">Add API Key</a>
+            {% endif %}
+        </div>
+
+        <div class="chat-box">
+            {% for msg in chat_messages %}
+                <div class="chat-msg {% if msg.role == 'user' %}chat-user{% else %}chat-assistant{% endif %}">{{ msg.content }}</div>
+            {% empty %}
+                <p class="empty-state">Send a message below to start chatting. Configure your provider API keys in Settings.</p>
+            {% endfor %}
+        </div>
+
+        <form action="{% url 'assistant' %}" method="post" class="chat-dock">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="send_message">
+            {% if active_chat %}
+                <input type="hidden" name="chat_id" value="{{ active_chat.id }}">
+            {% endif %}
+
+            <select name="provider" class="select" style="width:auto; min-width:130px;">
+                {% for value, label in providers %}
+                    <option value="{{ value }}" {% if active_chat and active_chat.provider == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="prompt" class="input" placeholder="Ask something..." required autofocus>
+
+            <button type="submit" class="btn btn-primary">
+                <span class="material-icons-outlined" style="font-size:18px;">send</span>
+            </button>
+        </form>
+    </section>
+</div>
+{% endblock %}

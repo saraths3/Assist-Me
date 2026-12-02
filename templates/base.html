@@ -5,133 +5,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Assist-Me{% endblock %}</title>
-
-    <!-- Google Fonts: Inter/Roboto + JetBrains Mono & Android Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
-
-    <!-- Material 3 Gruvbox Stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body class="m3-theme">
-    <div class="m3-app-layout">
-        <!-- Material 3 Navigation Rail (Desktop / Tablet >= 768px) -->
-        <nav class="m3-nav-rail" aria-label="Desktop Navigation Rail">
-            <div class="m3-rail-header">
-                <a href="{% url 'home' %}" class="m3-rail-brand" title="Assist-Me">
-                    <span class="material-icons-outlined m3-brand-icon">terminal</span>
-                </a>
-            </div>
+<body>
+    <div class="app-shell">
+        {% with current=request.resolver_match.url_name %}
+        <!-- Navigation: Left Rail (>= 768px) / Bottom Bar (< 768px) -->
+        <nav class="app-nav" aria-label="Primary Navigation">
+            <a href="{% url 'home' %}" class="nav-brand" title="Assist-Me">
+                <span class="material-icons-outlined">terminal</span>
+            </a>
 
-            <ul class="m3-rail-destinations">
+            <ul class="nav-list">
                 <li>
-                    <a href="{% url 'home' %}" class="m3-nav-destination {% block nav_home_active %}active{% endblock %}" title="Dashboard">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">dashboard</span>
-                        </div>
-                        <span class="m3-nav-label">Dashboard</span>
+                    <a href="{% url 'home' %}" class="nav-link {% if current == 'home' %}active{% endif %}">
+                        <span class="nav-pill"><span class="material-icons-outlined">dashboard</span></span>
+                        <span class="nav-text">Home</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{% url 'tasks' %}" class="m3-nav-destination {% block nav_tasks_active %}{% endblock %}" title="Tasks">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">task_alt</span>
-                        </div>
-                        <span class="m3-nav-label">Tasks</span>
+                    <a href="{% url 'tasks' %}" class="nav-link {% if current == 'tasks' %}active{% endif %}">
+                        <span class="nav-pill"><span class="material-icons-outlined">task_alt</span></span>
+                        <span class="nav-text">Tasks</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{% url 'assistant' %}" class="m3-nav-destination {% block nav_assistant_active %}{% endblock %}" title="Assistant">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">smart_toy</span>
-                        </div>
-                        <span class="m3-nav-label">Assistant</span>
+                    <a href="{% url 'assistant' %}" class="nav-link {% if current == 'assistant' %}active{% endif %}">
+                        <span class="nav-pill"><span class="material-icons-outlined">smart_toy</span></span>
+                        <span class="nav-text">Assistant</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{% url 'notes' %}" class="m3-nav-destination {% block nav_notes_active %}{% endblock %}" title="Notes">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">description</span>
-                        </div>
-                        <span class="m3-nav-label">Notes</span>
+                    <a href="{% url 'notes' %}" class="nav-link {% if current == 'notes' %}active{% endif %}">
+                        <span class="nav-pill"><span class="material-icons-outlined">description</span></span>
+                        <span class="nav-text">Notes</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{% url 'logs' %}" class="m3-nav-destination {% block nav_logs_active %}{% endblock %}" title="Logs">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">history</span>
-                        </div>
-                        <span class="m3-nav-label">Logs</span>
+                    <a href="{% url 'logs' %}" class="nav-link {% if current == 'logs' %}active{% endif %}">
+                        <span class="nav-pill"><span class="material-icons-outlined">history</span></span>
+                        <span class="nav-text">Logs</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{% url 'settings' %}" class="m3-nav-destination {% block nav_settings_active %}{% endblock %}" title="Settings">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">settings</span>
-                        </div>
-                        <span class="m3-nav-label">Settings</span>
+                    <a href="{% url 'settings' %}" class="nav-link {% if current == 'settings' %}active{% endif %}">
+                        <span class="nav-pill"><span class="material-icons-outlined">settings</span></span>
+                        <span class="nav-text">Settings</span>
                     </a>
                 </li>
             </ul>
 
-            <div class="m3-rail-footer">
-                <a href="{% url 'logout' %}" class="m3-nav-destination" title="Logout">
-                    <div class="m3-indicator-pill">
-                        <span class="material-icons-outlined m3-nav-icon">logout</span>
-                    </div>
-                    <span class="m3-nav-label">Logout</span>
-                </a>
-            </div>
+            <a href="{% url 'logout' %}" class="nav-link nav-logout" title="Sign Out">
+                <span class="nav-pill"><span class="material-icons-outlined">logout</span></span>
+                <span class="nav-text">Logout</span>
+            </a>
         </nav>
+        {% endwith %}
 
-        <!-- Main Content Area -->
-        <div class="m3-viewport-container">
-            <!-- Material 3 Top App Bar -->
-            <header class="m3-top-app-bar">
-                <div class="m3-top-bar-left">
-                    <h1 class="m3-app-title">Assist-Me</h1>
-                </div>
-
-                <div class="m3-top-bar-right">
-                    <div class="m3-user-chip" title="{{ request.user.email|default:'operator@assist.me' }}">
-                        {% with social_account=request.user.socialaccount_set.first %}
-                            {% if social_account and social_account.get_avatar_url %}
-                                <img src="{{ social_account.get_avatar_url }}" 
-                                     alt="User Avatar" 
-                                     class="m3-avatar-img"
-                                     referrerpolicy="no-referrer"
-                            {% else %}
-                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><rect width='32' height='32' fill='%233c3836'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fabd2f' font-family='sans-serif' font-weight='bold' font-size='13'>{{ request.user.username|slice:':2'|upper|default:'OP' }}</text></svg>" 
-                                     alt="User Avatar" 
-                                     class="m3-avatar-img">
-                            {% endif %}
-                        {% endwith %}
-                        <span class="m3-user-name">{{ request.user.username|default:"operator" }}</span>
-                    </div>
-
-                    <a href="{% url 'logout' %}" class="m3-icon-button" title="Sign Out">
+        <!-- Main Viewport -->
+        <div class="app-main">
+            <header class="top-bar">
+                <span class="top-title">{% block page_heading %}Assist-Me{% endblock %}</span>
+                <div class="top-actions">
+                    <a href="{% url 'settings' %}" class="user-pill" title="{{ request.user.email }}">
+                        <span class="user-initial">{{ request.user.first_name|default:request.user.email|slice:":1"|upper }}</span>
+                        <span class="user-label">{{ request.user.first_name|default:request.user.email }}</span>
+                    </a>
+                    <a href="{% url 'logout' %}" class="icon-btn mobile-only" title="Sign Out">
                         <span class="material-icons-outlined">logout</span>
                     </a>
                 </div>
             </header>
 
-            <!-- Main Workspace -->
-            <main class="m3-main-content">
+            <main class="page-content">
                 {% if messages %}
-                    <div class="m3-messages-container">
+                    <div class="alerts">
                         {% for message in messages %}
-                            <div class="m3-banner m3-banner-{{ message.tags|default:'info' }}">
-                                <span class="material-icons-outlined m3-banner-icon">
-                                    {% if message.tags == 'error' %}error
-                                    {% elif message.tags == 'success' %}check_circle
-                                    {% elif message.tags == 'warning' %}warning
-                                    {% else %}info{% endif %}
-                                </span>
-                                <span class="m3-banner-text">{{ message }}</span>
-                            </div>
+                            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
                         {% endfor %}
                     </div>
                 {% endif %}
@@ -139,62 +94,7 @@
                 {% block content %}{% endblock %}
             </main>
         </div>
-
-        <!-- Material 3 Bottom Navigation Bar (Mobile View < 768px) -->
-        <nav class="m3-bottom-nav-bar" aria-label="Mobile Navigation Bar">
-            <ul class="m3-bottom-destinations">
-                <li>
-                    <a href="{% url 'home' %}" class="m3-bottom-item {% block nav_home_mobile_active %}{% endblock %} {% block nav_home_active_mob %}active{% endblock %}" title="Dashboard">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">dashboard</span>
-                        </div>
-                        <span class="m3-bottom-label">Dashboard</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'tasks' %}" class="m3-bottom-item {% block nav_tasks_mobile_active %}{% endblock %}" title="Tasks">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">task_alt</span>
-                        </div>
-                        <span class="m3-bottom-label">Tasks</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'assistant' %}" class="m3-bottom-item {% block nav_assistant_mobile_active %}{% endblock %}" title="Assistant">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">smart_toy</span>
-                        </div>
-                        <span class="m3-bottom-label">Assistant</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'notes' %}" class="m3-bottom-item {% block nav_notes_mobile_active %}{% endblock %}" title="Notes">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">description</span>
-                        </div>
-                        <span class="m3-bottom-label">Notes</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'logs' %}" class="m3-bottom-item {% block nav_logs_mobile_active %}{% endblock %}" title="Logs">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">history</span>
-                        </div>
-                        <span class="m3-bottom-label">Logs</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'settings' %}" class="m3-bottom-item {% block nav_settings_mobile_active %}{% endblock %}" title="Settings">
-                        <div class="m3-indicator-pill">
-                            <span class="material-icons-outlined m3-nav-icon">settings</span>
-                        </div>
-                        <span class="m3-bottom-label">Settings</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
     </div>
-
     {% block extra_js %}{% endblock %}
 </body>
 </html>

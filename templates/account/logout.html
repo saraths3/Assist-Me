@@ -4,45 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Out // Assist-Me</title>
-
-    <!-- Google Fonts & Android Material Icons -->
+    <title>Sign Out — Assist-Me</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/account/auth.css' %}">
 </head>
 <body>
-    <main class="m3-auth-card m3-logout-card">
-        <div class="m3-logout-icon-wrap">
-            <span class="material-icons-outlined">logout</span>
-        </div>
+    <main class="auth-card">
+        <header class="auth-header">
+            <div class="auth-badge" style="background-color: var(--red-bg); color: var(--red);">
+                <span class="material-icons-outlined">logout</span>
+            </div>
+            <h1>Sign out?</h1>
+            <p>{{ request.user.email|default:"Active session" }}</p>
+        </header>
 
-        <div>
-            <h1 class="m3-auth-title" style="margin-bottom: 0.35rem;">Sign out?</h1>
-            <p class="m3-auth-subtitle">Are you sure you want to end your current operator session?</p>
-        </div>
-
-        <div class="m3-session-info-card">
-            <div><strong style="color: var(--md-sys-color-primary);">Active Account:</strong> {{ request.user.email|default:"operator@assist.me" }}</div>
-            <div><strong style="color: var(--md-sys-color-primary);">Status:</strong> Session active</div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-            <form action="" method="post">
-                {% csrf_token %}
-                <input type="hidden" name="action" value="logout_">
-                <button type="submit" class="m3-btn-filled m3-btn-error">
-                    Yes, Sign Out
-                </button>
-            </form>
-
-            <a href="{% url 'home' %}" class="m3-btn-tonal">
-                Cancel / Return
-            </a>
-        </div>
+        <form action="" method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="logout_">
+            <button type="submit" class="btn-primary btn-danger">Sign Out</button>
+            <a href="{% url 'home' %}" class="btn-tonal">Cancel</a>
+        </form>
     </main>
 </body>
 </html>

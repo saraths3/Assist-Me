@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings — Assist-Me{% endblock %}
+{% block page_heading %}Settings{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Settings &amp; API Keys</h1>
+        <p class="page-sub">Manage your profile, external AI provider API keys, and Assist-Me access tokens.</p>
+    </div>
+</div>
+
+<!-- Newly Generated Raw Token Notice (Shown Once) -->
+{% if new_raw_token %}
+<section class="card" style="border-color: var(--green);">
+    <div class="card-head">
+        <span class="card-title" style="color: var(--green);">
+            <span class="material-icons-outlined" style="color: var(--green);">vpn_key</span>
+            New Assist-Me API Token Generated
+        </span>
+    </div>
+    <p class="page-sub">Copy this token now. Only its hash is stored, so it will not be shown again.</p>
+    <div class="list-row mono" style="word-break: break-all; color: var(--primary);">
+        {{ new_raw_token }}
+    </div>
+</section>
+{% endif %}
+
+<!-- 1. External AI Provider API Keys (assistant.AIProviderKey) -->
+<section class="card">
+    <div class="card-head">
+        <h2 class="card-title"><span class="material-icons-outlined">smart_toy</span> External AI Provider Keys</h2>
+        <span class="chip">{{ provider_keys|length }} saved</span>
+    </div>
+    <p class="page-sub">Store your LLM API keys (Gemini, OpenAI, Anthropic, etc.) for the Assistant.</p>
+
+    <form action="{% url 'settings' %}" method="post" class="row">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_provider_key">
+
+        <select name="provider" class="select" style="width: 150px;">
+            {% for value, label in providers %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="label" class="input" placeholder="Label (e.g. Personal)" style="width: 150px;" required>
+        <input type="text" name="model_name" class="input" placeholder="Model (optional)" style="width: 150px;">
+        <input type="password" name="api_key" class="input mono" placeholder="Paste API key..." style="flex:1; min-width: 180px;" required>
+        <button type="submit" class="btn btn-primary btn-sm">Save Key</button>
+    </form>
+
+    <div class="stack">
+        {% for key in provider_keys %}
+            <div class="list-row">
+                <div>
+                    <strong>{{ key.get_provider_display }}</strong> &mdash; {{ key.label }}
+                    {% if key.model_name %}<span class="chip">{{ key.model_name }}</span>{% endif %}
+                    <div class="mono" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
+                        {{ key.masked_key }}
+                    </div>
+                </div>
+                <div class="row">
+                    <form action="{% url 'settings' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="toggle_provider_key">
+                        <input type="hidden" name="key_id" value="{{ key.id }}">
+                        <button type="submit" class="chip {% if key.is_active %}chip-green{% endif %}" style="border:none; cursor:pointer;">
+                            {% if key.is_active %}Active{% else %}Paused{% endif %}
+                        </button>
+                    </form>
+                    <form action="{% url 'settings' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_provider_key">
+                        <input type="hidden" name="key_id" value="{{ key.id }}">
+                        <button type="submit" class="icon-btn" title="Delete key">
+                            <span class="material-icons-outlined" style="color: var(--red);">delete_outline</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <p class="empty-state">No external AI provider keys saved yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 2. Assist-Me Internal API Tokens (core.ApiToken) -->
+<section class="card">
+    <div class="card-head">
+        <h2 class="card-title"><span class="material-icons-outlined">vpn_key</span> Assist-Me API Tokens</h2>
+        <span class="chip">{{ api_tokens|length }} active</span>
+    </div>
+    <p class="page-sub">Hashed bearer tokens for authenticating against your DRF API endpoints.</p>
+
+    <form action="{% url 'settings' %}" method="post" class="row">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="generate_api_token">
+        <input type="text" name="token_name" class="input" placeholder="Token name (e.g. CLI Client)" style="flex:1;" required>
+        <button type="submit" class="btn btn-primary btn-sm">Generate Token</button>
+    </form>
+
+    <div class="stack">
+        {% for token in api_tokens %}
+            <div class="list-row">
+                <div>
+                    <strong>{{ token.name }}</strong>
+                    <div class="mono" style="font-size: 0.78rem; color: var(--text-muted);">
+                        {{ token.prefix|default:"ast_..." }}•••••••• &bull; Created {{ token.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+                <form action="{% url 'settings' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="revoke_api_token">
+                    <input type="hidden" name="token_id" value="{{ token.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Revoke</button>
+                </form>
+            </div>
+        {% empty %}
+            <p class="empty-state">No Assist-Me API tokens generated yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 3. Profile & Preferences -->
+<div class="grid-2">
+    <section class="card">
+        <div class="card-head">
+            <h2 class="card-title"><span class="material-icons-outlined">person</span> Profile</h2>
+        </div>
+
+        <form action="{% url 'settings' %}" method="post" class="stack">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update_profile">
+            <div class="field">
+                <label>Email</label>
+                <input type="email" class="input" value="{{ request.user.email }}" disabled>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" class="input" value="{{ request.user.first_name }}">
+                </div>
+                <div class="field">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" class="input" value="{{ request.user.last_name }}">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-sm" style="align-self: flex-start;">Update Profile</button>
+        </form>
+
+        {% if social_accounts %}
+            <div class="stack" style="margin-top: 0.5rem;">
+                <span class="page-sub">Connected OAuth Accounts:</span>
+                <div class="row">
+                    {% for sa in social_accounts %}
+                        <span class="chip chip-green">{{ sa.provider|title }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 class="card-title"><span class="material-icons-outlined">tune</span> Preferences</h2>
+        </div>
+
+        <form action="{% url 'settings' %}" method="post" class="stack">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update_preferences">
+
+            <div class="field">
+                <label>Default AI Provider</label>
+                <select name="default_provider" class="select">
+                    {% for value, label in providers %}
+                        <option value="{{ value }}" {% if pref.default_provider == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <label class="row" style="cursor: pointer;">
+                <input type="checkbox" name="stream_responses" {% if pref.stream_responses %}checked{% endif %}>
+                <span>Stream assistant responses</span>
+            </label>
+
+            <label class="row" style="cursor: pointer;">
+                <input type="checkbox" name="compact_mode" {% if pref.compact_mode %}checked{% endif %}>
+                <span>Compact UI spacing</span>
+            </label>
+
+            <button type="submit" class="btn btn-sm" style="align-self: flex-start;">Save Preferences</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

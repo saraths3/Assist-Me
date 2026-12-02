@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Notes — Assist-Me{% endblock %}
+{% block page_heading %}Notes{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Notes</h1>
+        <p class="page-sub">Lightweight notes and snippets stored per account.</p>
+    </div>
+    <form action="{% url 'notes' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create">
+        <button type="submit" class="btn btn-primary btn-sm">
+            <span class="material-icons-outlined" style="font-size:18px;">note_add</span>
+            New Note
+        </button>
+    </form>
+</div>
+
+<div class="split-pane">
+    <!-- Notes List -->
+    <aside class="card">
+        <form action="{% url 'notes' %}" method="get" class="row">
+            <input type="text" name="q" class="input" value="{{ query }}" placeholder="Search notes...">
+        </form>
+
+        <div class="stack">
+            {% for note in notes %}
+                <a href="{% url 'notes' %}?note={{ note.id }}" class="chat-item {% if active_note and active_note.id == note.id %}active{% endif %}">
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        {% if note.is_pinned %}&#9733; {% endif %}{{ note.title }}
+                    </span>
+                    {% if note.tag %}<span class="chip">#{{ note.tag }}</span>{% endif %}
+                </a>
+            {% empty %}
+                <p class="empty-state" style="padding:1rem 0;">No notes found.</p>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- Note Editor -->
+    <section class="card">
+        {% if active_note %}
+            <form action="{% url 'notes' %}" method="post" class="stack">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save">
+                <input type="hidden" name="note_id" value="{{ active_note.id }}">
+
+                <div class="row">
+                    <div class="field">
+                        <label for="note-title">Title</label>
+                        <input id="note-title" type="text" name="title" class="input" value="{{ active_note.title }}" required>
+                    </div>
+                    <div class="field" style="max-width: 160px;">
+                        <label for="note-tag">Tag</label>
+                        <input id="note-tag" type="text" name="tag" class="input" value="{{ active_note.tag }}">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="note-content">Content</label>
+                    <textarea id="note-content" name="content" class="textarea mono" placeholder="Write your note...">{{ active_note.content }}</textarea>
+                </div>
+
+                <div class="row-between">
+                    <label class="row" style="font-size: 0.84rem; color: var(--text-muted); cursor: pointer;">
+                        <input type="checkbox" name="is_pinned" {% if active_note.is_pinned %}checked{% endif %}>
+                        <span>Pin note to top</span>
+                    </label>
+                    <div class="row">
+                        <button type="submit" class="btn btn-primary btn-sm">Save Note</button>
+                    </div>
+                </div>
+            </form>
+
+            <form action="{% url 'notes' %}" method="post" style="align-self: flex-end;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="note_id" value="{{ active_note.id }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete Note</button>
+            </form>
+        {% else %}
+            <p class="empty-state">Select a note or click "New Note" to begin writing.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

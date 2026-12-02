@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Tasks — Assist-Me{% endblock %}
+{% block page_heading %}Tasks{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Tasks</h1>
+        <p class="page-sub">Track and prioritize your day-to-day items.</p>
+    </div>
+    <div class="row">
+        <span class="chip chip-primary">{{ pending_count }} Pending</span>
+        <span class="chip chip-green">{{ completed_count }} Completed</span>
+    </div>
+</div>
+
+<!-- Create Task Form -->
+<section class="card">
+    <form action="{% url 'tasks' %}" method="post" class="row">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create">
+        <div class="field" style="min-width: 220px;">
+            <input type="text" name="title" class="input" placeholder="Add a new task..." required>
+        </div>
+        <select name="priority" class="select" style="width: auto;">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+        </select>
+        <input type="text" name="tag" class="input" placeholder="Tag (optional)" style="width: 140px;">
+        <button type="submit" class="btn btn-primary">
+            <span class="material-icons-outlined" style="font-size:18px;">add</span>
+            Add
+        </button>
+    </form>
+</section>
+
+<!-- Filter Tabs -->
+<div class="row">
+    <a href="{% url 'tasks' %}?filter=all" class="chip {% if active_filter == 'all' %}chip-primary{% endif %}">All ({{ all_count }})</a>
+    <a href="{% url 'tasks' %}?filter=pending" class="chip {% if active_filter == 'pending' %}chip-primary{% endif %}">Pending ({{ pending_count }})</a>
+    <a href="{% url 'tasks' %}?filter=completed" class="chip {% if active_filter == 'completed' %}chip-primary{% endif %}">Completed ({{ completed_count }})</a>
+    <a href="{% url 'tasks' %}?filter=high" class="chip {% if active_filter == 'high' %}chip-primary{% endif %}">High Priority ({{ high_count }})</a>
+</div>
+
+<!-- Task List -->
+<section class="card">
+    <div class="stack">
+        {% for task in tasks %}
+            <div class="list-row">
+                <div class="row" style="flex:1; min-width: 0;">
+                    <form action="{% url 'tasks' %}?filter={{ active_filter }}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="toggle">
+                        <input type="hidden" name="task_id" value="{{ task.id }}">
+                        <button type="submit" class="icon-btn" title="Toggle status">
+                            <span class="material-icons-outlined" style="color: {% if task.status == 'completed' %}var(--green){% else %}var(--text-muted){% endif %};">
+                                {% if task.status == 'completed' %}check_circle{% else %}radio_button_unchecked{% endif %}
+                            </span>
+                        </button>
+                    </form>
+
+                    <div style="min-width: 0; flex: 1;">
+                        <div style="{% if task.status == 'completed' %}text-decoration: line-through; color: var(--text-muted);{% endif %} font-weight: 500;">
+                            {{ task.title }}
+                        </div>
+                        <div class="row" style="margin-top: 0.25rem; gap: 0.4rem;">
+                            <span class="chip {% if task.priority == 'high' %}chip-red{% elif task.priority == 'medium' %}chip-primary{% else %}chip-aqua{% endif %}">
+                                {{ task.get_priority_display }}
+                            </span>
+                            {% if task.tag %}
+                                <span class="chip">#{{ task.tag }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{% url 'tasks' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="task_id" value="{{ task.id }}">
+                    <button type="submit" class="icon-btn" title="Delete task">
+                        <span class="material-icons-outlined" style="color: var(--red);">delete_outline</span>
+                    </button>
+                </form>
+            </div>
+        {% empty %}
+            <p class="empty-state">No tasks match this view.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

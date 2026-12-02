@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Logs — Assist-Me{% endblock %}
+{% block page_heading %}Logs{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Activity Logs</h1>
+        <p class="page-sub">Audit trail of workspace events and API key changes.</p>
+    </div>
+    <form action="{% url 'logs' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="clear">
+        <button type="submit" class="btn btn-danger btn-sm">Clear Logs</button>
+    </form>
+</div>
+
+<!-- Search & Level Filter -->
+<section class="card">
+    <form action="{% url 'logs' %}" method="get" class="row">
+        <input type="hidden" name="level" value="{{ active_level }}">
+        <input type="text" name="q" class="input" value="{{ query }}" placeholder="Filter logs by message or source...">
+        <button type="submit" class="btn btn-sm">Search</button>
+    </form>
+
+    <div class="row">
+        <a href="{% url 'logs' %}?level=ALL" class="chip {% if active_level == 'ALL' %}chip-primary{% endif %}">All ({{ all_count }})</a>
+        <a href="{% url 'logs' %}?level=INFO" class="chip {% if active_level == 'INFO' %}chip-aqua{% endif %}">Info ({{ info_count }})</a>
+        <a href="{% url 'logs' %}?level=WARNING" class="chip {% if active_level == 'WARNING' %}chip-primary{% endif %}">Warning ({{ warning_count }})</a>
+        <a href="{% url 'logs' %}?level=ERROR" class="chip {% if active_level == 'ERROR' %}chip-red{% endif %}">Error ({{ error_count }})</a>
+    </div>
+</section>
+
+<!-- Logs Table -->
+<section class="card table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Level</th>
+                <th>Source</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+                <tr>
+                    <td class="mono" style="color: var(--text-muted); white-space: nowrap;">{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <span class="chip {% if log.level == 'ERROR' %}chip-red{% elif log.level == 'WARNING' %}chip-primary{% else %}chip-aqua{% endif %}">
+                            {{ log.level }}
+                        </span>
+                    </td>
+                    <td class="mono">{{ log.source }}</td>
+                    <td>{{ log.message }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-state">No log entries found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -6,7 +6,7 @@ dist/
 build/
 .venv/
 
-# Environment variables
+# Environment variables & secrets
 .env
 .env.*
 !.env.example
@@ -14,8 +14,19 @@ build/
 # Django
 db.sqlite3
 db.sqlite3-journal
+*.sqlite3
 media/
 staticfiles/
 
-# Tooling & IDEs
+# Local learning docs & markdown guides (keep README.md)
+*.md
+!README.md
+actions.md
+overview.md
+
+# Logs & IDE / OS files
+*.log
 .pytest_cache/
+.vscode/
+.idea/
+.DS_Store

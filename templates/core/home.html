@@ -1,197 +1,120 @@
 {% extends 'base.html' %}
-{% load static %}
 
-{% block title %}Dashboard // Assist-Me{% endblock %}
-{% block nav_home_active %}active{% endblock %}
-{% block nav_home_mobile_active %}active{% endblock %}
-
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/home.css' %}">
-{% endblock %}
+{% block title %}Dashboard — Assist-Me{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
 
 {% block content %}
-<div class="home-workspace">
-    <!-- Page Header -->
-    <header class="page-header">
-        <div class="page-title-group">
-            <h2>Dashboard</h2>
-            <p class="subtitle">Welcome back, {{ request.user.username|default:"operator" }} &bull; All modules nominal</p>
-        </div>
-        <div class="header-chips">
-            <span class="m3-chip m3-chip-success">
-                <span class="m3-status-dot"></span>
-                Systems Operational
-            </span>
-            <span class="m3-chip m3-chip-primary">
-                Uptime 14d 08h
-            </span>
-        </div>
-    </header>
-
-    <!-- Quick Action Chips -->
-    <div class="m3-quick-bar">
-        <a href="/tasks/" class="m3-action-chip">
-            <span class="material-icons-outlined">add_task</span>
-            <span>New Task</span>
-        </a>
-        <a href="/assistant/" class="m3-action-chip">
-            <span class="material-icons-outlined">smart_toy</span>
-            <span>Ask Assistant</span>
-        </a>
-        <a href="/notes/" class="m3-action-chip">
-            <span class="material-icons-outlined">note_add</span>
-            <span>New Note</span>
-        </a>
-        <a href="/logs/" class="m3-action-chip">
-            <span class="material-icons-outlined">terminal</span>
-            <span>System Logs</span>
-        </a>
+<div class="page-head">
+    <div>
+        <h1>Welcome, {{ request.user.first_name|default:request.user.email }}</h1>
+        <p class="page-sub">Overview of your tasks, notes, AI provider keys, and recent activity.</p>
     </div>
-
-    <!-- Dashboard Cards Grid -->
-    <div class="dashboard-grid">
-        <!-- 1. System Health Card -->
-        <div class="m3-card">
-            <div class="m3-card-header">
-                <div class="m3-card-title-wrap">
-                    <span class="material-icons-outlined m3-card-icon">memory</span>
-                    <h3 class="m3-card-title">System Health</h3>
-                </div>
-                <span class="m3-chip m3-chip-success">Healthy</span>
-            </div>
-
-            <div class="m3-metric-list">
-                <div class="m3-metric-item">
-                    <div class="m3-metric-row">
-                        <span style="color: var(--md-sys-color-on-surface-variant);">CPU Usage (8 Cores)</span>
-                        <span style="font-weight: 600;">28%</span>
-                    </div>
-                    <div class="m3-metric-bar">
-                        <div class="m3-metric-fill green" style="width: 28%;"></div>
-                    </div>
-                </div>
-
-                <div class="m3-metric-item">
-                    <div class="m3-metric-row">
-                        <span style="color: var(--md-sys-color-on-surface-variant);">Memory (RAM)</span>
-                        <span style="font-weight: 600;">4.2 GB / 16 GB</span>
-                    </div>
-                    <div class="m3-metric-bar">
-                        <div class="m3-metric-fill" style="width: 26%;"></div>
-                    </div>
-                </div>
-
-                <div class="m3-metric-item">
-                    <div class="m3-metric-row">
-                        <span style="color: var(--md-sys-color-on-surface-variant);">NVMe Storage</span>
-                        <span style="font-weight: 600;">142 GB / 512 GB</span>
-                    </div>
-                    <div class="m3-metric-bar">
-                        <div class="m3-metric-fill aqua" style="width: 32%;"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="m3-card-footer">
-                <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">Latency: 18ms</span>
-                <a href="/logs/" class="m3-text-link">
-                    View Logs
-                    <span class="material-icons-outlined" style="font-size: 16px;">arrow_forward</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 2. Active Tasks Card -->
-        <div class="m3-card">
-            <div class="m3-card-header">
-                <div class="m3-card-title-wrap">
-                    <span class="material-icons-outlined m3-card-icon">task_alt</span>
-                    <h3 class="m3-card-title">Tasks Queue</h3>
-                </div>
-                <span class="m3-chip m3-chip-primary">5 Pending</span>
-            </div>
-
-            <div class="m3-list-group">
-                <div class="m3-list-item">
-                    <span class="m3-list-item-title">Audit OAuth2 token refresh policy</span>
-                    <span class="m3-chip" style="font-size: 0.7rem; padding: 2px 8px; color: var(--md-sys-color-error);">High</span>
-                </div>
-                <div class="m3-list-item">
-                    <span class="m3-list-item-title">Configure Redis query cache layer</span>
-                    <span class="m3-chip" style="font-size: 0.7rem; padding: 2px 8px; color: var(--md-sys-color-primary);">Med</span>
-                </div>
-                <div class="m3-list-item">
-                    <span class="m3-list-item-title">Migrate database schema for multi-tenant</span>
-                    <span class="m3-chip" style="font-size: 0.7rem; padding: 2px 8px; color: var(--md-sys-color-primary);">Med</span>
-                </div>
-            </div>
-
-            <div class="m3-card-footer">
-                <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">11 completed today</span>
-                <a href="/tasks/" class="m3-text-link">
-                    All Tasks
-                    <span class="material-icons-outlined" style="font-size: 16px;">arrow_forward</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 3. Assistant Card -->
-        <div class="m3-card">
-            <div class="m3-card-header">
-                <div class="m3-card-title-wrap">
-                    <span class="material-icons-outlined m3-card-icon">smart_toy</span>
-                    <h3 class="m3-card-title">Assistant</h3>
-                </div>
-                <span class="m3-chip m3-chip-success">Ready</span>
-            </div>
-
-            <p style="font-size: 0.88rem; color: var(--md-sys-color-on-surface-variant); line-height: 1.5;">
-                Model: <strong>Assist-LLM-v4.2</strong><br>
-                Context window: 128k tokens active. Last query answered with nominal latency.
-            </p>
-
-            <div style="background-color: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; padding: 0.75rem; font-size: 0.82rem; color: var(--md-sys-color-on-surface-variant);">
-                <em>"Nginx websocket configuration verified for Django Channels ASGI workers."</em>
-            </div>
-
-            <div class="m3-card-footer">
-                <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">Session active</span>
-                <a href="/assistant/" class="m3-text-link">
-                    Launch Chat
-                    <span class="material-icons-outlined" style="font-size: 16px;">arrow_forward</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 4. Notes Card -->
-        <div class="m3-card">
-            <div class="m3-card-header">
-                <div class="m3-card-title-wrap">
-                    <span class="material-icons-outlined m3-card-icon">description</span>
-                    <h3 class="m3-card-title">Recent Notes</h3>
-                </div>
-                <span class="m3-chip">14 Notes</span>
-            </div>
-
-            <div class="m3-list-group">
-                <div class="m3-list-item">
-                    <span class="m3-list-item-title">Production Deployment Checklist v2.4</span>
-                    <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">10m ago</span>
-                </div>
-                <div class="m3-list-item">
-                    <span class="m3-list-item-title">Material 3 Gruvbox Design Tokens</span>
-                    <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">2h ago</span>
-                </div>
-            </div>
-
-            <div class="m3-card-footer">
-                <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">Knowledge base</span>
-                <a href="/notes/" class="m3-text-link">
-                    Open Notes
-                    <span class="material-icons-outlined" style="font-size: 16px;">arrow_forward</span>
-                </a>
-            </div>
-        </div>
+    <div class="row">
+        <a href="{% url 'tasks' %}" class="btn btn-primary btn-sm">
+            <span class="material-icons-outlined" style="font-size:18px;">add</span>
+            New Task
+        </a>
+        <a href="{% url 'assistant' %}" class="btn btn-sm">
+            <span class="material-icons-outlined" style="font-size:18px;">smart_toy</span>
+            Ask Assistant
+        </a>
     </div>
 </div>
+
+<!-- Summary Stats -->
+<div class="grid-3">
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title"><span class="material-icons-outlined">task_alt</span> Tasks</span>
+            <span class="chip chip-primary">{{ pending_count }} pending</span>
+        </div>
+        <p class="page-sub">{{ completed_count }} completed tasks</p>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title"><span class="material-icons-outlined">description</span> Notes</span>
+            <span class="chip chip-aqua">{{ notes_count }} total</span>
+        </div>
+        <p class="page-sub">Quick markdown &amp; workspace notes</p>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title"><span class="material-icons-outlined">key</span> API Keys</span>
+            <span class="chip chip-green">{{ active_keys_count }} provider &bull; {{ tokens_count }} tokens</span>
+        </div>
+        <p class="page-sub">Manage keys &amp; tokens in Settings</p>
+    </div>
+</div>
+
+<!-- Main Cards -->
+<div class="grid-2">
+    <section class="card">
+        <div class="card-head">
+            <h2 class="card-title"><span class="material-icons-outlined">checklist</span> Pending Tasks</h2>
+            <a href="{% url 'tasks' %}" class="chip chip-primary">View all</a>
+        </div>
+        <div class="stack">
+            {% for task in pending_tasks %}
+                <div class="list-row">
+                    <span>{{ task.title }}</span>
+                    <span class="chip {% if task.priority == 'high' %}chip-red{% elif task.priority == 'medium' %}chip-primary{% else %}chip-aqua{% endif %}">
+                        {{ task.get_priority_display }}
+                    </span>
+                </div>
+            {% empty %}
+                <p class="empty-state">No pending tasks. Add one from Tasks.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 class="card-title"><span class="material-icons-outlined">smart_toy</span> Assistant &amp; Notes</h2>
+            <a href="{% url 'assistant' %}" class="chip chip-primary">Open Chat</a>
+        </div>
+        <div class="stack">
+            {% if last_conversation %}
+                <div class="list-row">
+                    <span>Last chat: <strong>{{ last_conversation.title }}</strong></span>
+                    <span class="chip">{{ last_conversation.provider }}</span>
+                </div>
+            {% else %}
+                <div class="list-row">
+                    <span>No conversations yet.</span>
+                    <a href="{% url 'assistant' %}" class="chip chip-primary">Start</a>
+                </div>
+            {% endif %}
+
+            {% for note in recent_notes %}
+                <a href="{% url 'notes' %}?note={{ note.id }}" class="list-row" style="color: var(--text);">
+                    <span>{{ note.title }}</span>
+                    <span class="chip">{{ note.updated_at|timesince }} ago</span>
+                </a>
+            {% empty %}
+                <p class="empty-state">No notes created yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<section class="card">
+    <div class="card-head">
+        <h2 class="card-title"><span class="material-icons-outlined">history</span> Recent Activity</h2>
+        <a href="{% url 'logs' %}" class="chip chip-primary">All logs</a>
+    </div>
+    <div class="stack">
+        {% for log in recent_logs %}
+            <div class="list-row">
+                <span><strong class="mono">[{{ log.source }}]</strong> {{ log.message }}</span>
+                <span class="chip {% if log.level == 'ERROR' %}chip-red{% elif log.level == 'WARNING' %}chip-primary{% else %}chip-aqua{% endif %}">
+                    {{ log.level }}
+                </span>
+            </div>
+        {% empty %}
+            <p class="empty-state">No activity recorded yet.</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}
